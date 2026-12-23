@@ -15,7 +15,7 @@ app.use("/api/customers", require("./routes/customers"));
 app.use("/api/reports", require("./routes/reports"));
 
 // Frontend files
-app.use(express.static(path.join(__dirname, "..", "frontend")));
+app.use(express.static(path.join(__dirname, "..", "Frontend")));
 
 // Unknown API path
 app.use("/api", (req, res) =>
