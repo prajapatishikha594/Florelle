@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Flowers - Florelle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar"></div>
+  <div id="steps"></div>
+
+  <h1 class="page-title">Pick the flower for each position</h1>
+
+  <div class="container">
+    <div class="builder">
+
+      <div class="card slot-list">
+        <h3 id="designName"></h3>
+        <small id="designInfo"></small>
+        <div id="slotList"></div>
+      </div>
+
+      <div>
+        <h3 id="gridTitle" style="margin-bottom:12px"></h3>
+        <div class="flower-grid" id="flowerGrid"></div>
+      </div>
+
+      <div class="card summary">
+        <h3 style="text-align:center">Your bouquet</h3>
+        <div class="preview" id="preview"></div>
+        <div id="summaryLines"></div>
+
+        <div class="total-line">
+          <span>Total</span>
+          <span class="amt" id="totalAmt"></span>
+        </div>
+
+        <p class="ok-text" id="filled" style="margin:6px 0 12px"></p>
+
+        <button class="btn" id="nextBtn" style="width:100%">
+          Review bouquet &rarr;
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="js/art.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/flowers.js"></script>
+</body>
+</html>

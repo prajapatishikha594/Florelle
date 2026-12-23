@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review - Florelle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar"></div>
+  <div id="steps"></div>
+
+  <h1 class="page-title">Review your bouquet</h1>
+
+  <div class="container">
+    <div class="two-col">
+
+      <div class="card preview" style="text-align:center">
+        <div id="bigPreview"></div>
+        <h3 id="designLabel"></h3>
+        <small style="color:#8a6b77">
+          Handcrafted fresh on the day of delivery
+        </small>
+      </div>
+
+      <div>
+        <div class="card">
+          <table>
+            <thead>
+              <tr>
+                <th>POSITION</th>
+                <th>FLOWER</th>
+                <th>QTY</th>
+                <th class="right">PRICE</th>
+              </tr>
+            </thead>
+            <tbody id="reviewRows"></tbody>
+          </table>
+
+          <div class="total-line">
+            <span>Total amount</span>
+            <span class="amt" id="totalAmt"></span>
+          </div>
+        </div>
+
+        <label for="gift">Gift message (optional)</label>
+        <textarea id="gift" rows="3" maxlength="200" placeholder="Write a short message for the card"></textarea>
+
+        <div class="btn-row">
+          <button class="btn btn-outline" id="editBtn">Edit bouquet</button>
+          <button class="btn" id="nextBtn">Looks good, continue &rarr;</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="js/art.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/review.js"></script>
+</body>
+</html>

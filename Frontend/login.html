@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Florelle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <div class="auth-wrap">
+
+    <div class="auth-side">
+      <h1>Welcome back<br>to Florelle</h1>
+      <p>Log in to design your dream bouquet and track your orders.</p>
+      <div style="text-align:center;margin-top:20px" id="sideArt"></div>
+    </div>
+
+    <div class="auth-form">
+      <div class="box">
+        <h2>Customer Login</h2>
+        <p class="sub">Enter your details to continue</p>
+
+        <div id="msg" class="msg"></div>
+
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="you@example.com">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Your password">
+
+        <button class="btn" id="loginBtn">Login</button>
+
+        <p class="alt">
+          New customer?
+          <a href="register.html"><b>Create an account</b></a>
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/art.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

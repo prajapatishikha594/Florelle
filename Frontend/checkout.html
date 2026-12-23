@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Florelle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar"></div>
+  <div id="steps"></div>
+
+  <h1 class="page-title">Delivery address &amp; payment</h1>
+
+  <div class="container">
+    <div class="checkout-grid">
+
+      <div class="card">
+        <h3>Delivery address</h3>
+
+        <div id="savedAddresses"></div>
+
+        <div id="newAddress">
+          <div class="row2">
+            <div>
+              <label for="fullName">Full name</label>
+              <input id="fullName" type="text">
+            </div>
+
+            <div>
+              <label for="phone">Phone number</label>
+              <input id="phone" type="text" maxlength="10">
+            </div>
+          </div>
+
+          <label for="addressLine">Address</label>
+          <input id="addressLine" type="text" placeholder="House no., street, area">
+
+          <div class="row2">
+            <div>
+              <label for="city">City</label>
+              <input id="city" type="text">
+            </div>
+
+            <div>
+              <label for="pincode">Pincode</label>
+              <input id="pincode" type="text" maxlength="6">
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:24px">Payment method</h3>
+
+        <div class="pay-options" id="payOptions">
+          <label class="pay selected">
+            <input type="radio" name="pay" value="COD" checked>
+            Cash on Delivery
+            <small>Pay when it arrives</small>
+          </label>
+
+          <label class="pay">
+            <input type="radio" name="pay" value="UPI">
+            UPI
+            <small>GPay, PhonePe, Paytm</small>
+          </label>
+
+          <label class="pay">
+            <input type="radio" name="pay" value="CARD">
+            Card
+            <small>Debit / Credit card</small>
+          </label>
+        </div>
+      </div>
+
+      <div class="card totals">
+        <h3>Order summary</h3>
+
+        <div id="miniPreview" style="text-align:center"></div>
+
+        <p id="sumDesign" style="font-weight:600"></p>
+
+        <p id="sumFlowers" style="color:#8a6b77;font-size:13px;margin-bottom:10px"></p>
+
+        <div class="line">
+          <span>Design charge</span>
+          <span id="sumBase"></span>
+        </div>
+
+        <div class="line">
+          <span id="sumCountLabel">Flowers</span>
+          <span id="sumFlowerPrice"></span>
+        </div>
+
+        <div class="line">
+          <span>Delivery</span>
+          <span style="color:#2e9b57;font-weight:600">Free</span>
+        </div>
+
+        <div class="total-line">
+          <span>Total</span>
+          <span class="amt" id="totalAmt"></span>
+        </div>
+
+        <div id="msg" class="msg"></div>
+
+        <button class="btn" id="placeBtn" style="width:100%;margin-top:14px">
+          Place order
+        </button>
+
+        <p style="text-align:center;margin-top:12px;font-size:13px">
+          <a href="designs.html">Cancel order</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="js/art.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Florelle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="admin-layout">
+
+  <aside class="sidebar">
+    <div class="brand">Florelle</div>
+    <small>Admin Panel</small>
+
+    <a data-tab="dashboard" class="active">Dashboard</a>
+    <a data-tab="orders">Orders</a>
+    <a data-tab="flowers">Flowers</a>
+    <a data-tab="designs">Designs</a>
+    <a data-tab="customers">Customers</a>
+    <a data-tab="reports">Reports</a>
+    <a onclick="logout()">Logout</a>
+  </aside>
+
+  <main class="admin-main">
+
+    <div class="admin-top">
+      <h1 id="pageTitle">Dashboard</h1>
+      <div>Welcome, <b id="adminName">Admin</b></div>
+    </div>
+
+    <div id="msg" class="msg"></div>
+
+    <!-- Dashboard -->
+    <section class="panel active" id="dashboard">
+      <div class="stat-grid" id="stats"></div>
+
+      <div class="dash-grid">
+        <div class="card">
+          <h3 style="margin-bottom:10px">Recent orders</h3>
+          <div id="recentOrders"></div>
+        </div>
+
+        <div class="card">
+          <h3>Popular flowers</h3>
+          <small style="color:#8a6b77">Stems sold</small>
+          <div id="popFlowers"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Orders -->
+    <section class="panel" id="orders">
+      <div class="card">
+        <div id="orderTable"></div>
+      </div>
+    </section>
+
+    <!-- Flowers -->
+    <section class="panel" id="flowers">
+
+      <div class="card" style="margin-bottom:16px">
+        <h3 style="margin-bottom:10px">Add a flower</h3>
+
+        <div class="inline-form">
+          <div>
+            <label>Name</label>
+            <input id="fName" type="text">
+          </div>
+
+          <div style="max-width:90px">
+            <label>Colour</label>
+            <input id="fColour" type="color" value="#e0457b">
+          </div>
+
+          <div style="max-width:130px">
+            <label>Price per stem</label>
+            <input id="fPrice" type="number" min="1">
+          </div>
+
+          <div>
+            <label>Description</label>
+            <input id="fDesc" type="text">
+          </div>
+
+          <button class="btn" id="addFlower">Add</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="flowerTable"></div>
+      </div>
+    </section>
+
+    <!-- Designs -->
+    <section class="panel" id="designs">
+
+      <div class="card" style="margin-bottom:16px">
+        <h3 style="margin-bottom:10px">Add a bouquet design</h3>
+
+        <div class="inline-form">
+          <div>
+            <label>Name</label>
+            <input id="dName" type="text">
+          </div>
+
+          <div style="max-width:130px">
+            <label>Design charge</label>
+            <input id="dPrice" type="number" min="1">
+          </div>
+
+          <div>
+            <label>Description</label>
+            <input id="dDesc" type="text">
+          </div>
+        </div>
+
+        <label>Number of flowers in each position</label>
+
+        <div class="slot-inputs">
+          <div>
+            <small>Centre</small>
+            <input id="sCentre" type="number" min="0" value="1">
+          </div>
+
+          <div>
+            <small>Inner ring</small>
+            <input id="sInner" type="number" min="0" value="2">
+          </div>
+
+          <div>
+            <small>Outer ring</small>
+            <input id="sOuter" type="number" min="0" value="2">
+          </div>
+
+          <div>
+            <small>Filler</small>
+            <input id="sFiller" type="number" min="0" value="1">
+          </div>
+        </div>
+
+        <button class="btn" id="addDesign" style="margin-top:14px">
+          Add design
+        </button>
+      </div>
+
+      <div class="card">
+        <div id="designTable"></div>
+      </div>
+    </section>
+
+    <!-- Customers -->
+    <section class="panel" id="customers">
+      <div class="card">
+        <div id="customerTable"></div>
+      </div>
+    </section>
+
+    <!-- Reports -->
+    <section class="panel" id="reports">
+      <div id="reportBox"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/art.js"></script>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+
+</body>
+</html>
