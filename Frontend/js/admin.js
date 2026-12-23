@@ -1,3 +1,4 @@
+
 // Admin panel - one page, six tabs
 if (requireLogin("ADMIN")) {
   document.getElementById("adminName").textContent = getUser().name;
@@ -58,53 +59,62 @@ if (requireLogin("ADMIN")) {
   async function loadDashboard() {
     try {
       const r = await api("/reports/sales");
+      const s = r.summary || {};
 
       document.getElementById("stats").innerHTML =
-        '<div class="card stat"><small>Orders today</small><b>' +
-        r.ordersToday + "</b></div>" +
+        '<div class="card stat"><small>Total orders</small><b>' +
+        (s.total_orders ?? 0) + "</b></div>" +
 
-        '<div class="card stat"><small>Revenue today</small><b style="color:#c2547a">' +
-        rupee(r.revenueToday) + "</b></div>" +
+        '<div class="card stat"><small>Total revenue</small><b style="color:#c2547a">' +
+        rupee(s.total_revenue ?? 0) + "</b></div>" +
 
-        '<div class="card stat"><small>Customers</small><b>' +
-        r.customers + "</b></div>" +
+        '<div class="card stat"><small>Total customers</small><b>' +
+        (s.total_customers ?? 0) + "</b></div>" +
 
         '<div class="card stat"><small>Pending orders</small><b style="color:#e07b24">' +
-        r.pendingOrders + "</b><small>Needs action</small></div>";
+        (s.pending_orders ?? 0) + "</b><small>Needs action</small></div>";
 
       const popular = r.popularFlowers || [];
-      const max = Math.max(1, ...popular.map(f => Number(f.stems)));
 
-      document.getElementById("popFlowers").innerHTML = popular.length
-        ? popular.map(f =>
-            '<div class="bar-row">' +
-              '<div style="display:flex;justify-content:space-between">' +
-                "<span>" + esc(f.name) + "</span><b>" + f.stems + "</b>" +
-              "</div>" +
-              '<div class="bar"><div style="width:' +
-                (Number(f.stems) / max * 100) + '%"></div></div>' +
-            "</div>"
-          ).join("")
-        : '<p class="empty">No sales yet</p>';
+      const max = Math.max(
+        1,
+        ...popular.map(f => Number(f.quantity ?? f.stems ?? 0))
+      );
+
+      document.getElementById("popFlowers").innerHTML =
+        popular.length
+          ? popular.map(f => {
+              const quantity = Number(f.quantity ?? f.stems ?? 0);
+
+              return '<div class="bar-row">' +
+                '<div style="display:flex;justify-content:space-between">' +
+                  "<span>" + esc(f.name) + "</span><b>" + quantity + "</b>" +
+                "</div>" +
+                '<div class="bar"><div style="width:' +
+                  (quantity / max * 100) + '%"></div></div>' +
+              "</div>";
+            }).join("")
+          : '<p class="empty">No sales yet</p>';
 
       const orders = await api("/orders");
 
-      document.getElementById("recentOrders").innerHTML = orders.length
-        ? "<table><thead><tr>" +
-            "<th>ORDER</th><th>CUSTOMER</th><th>DESIGN</th>" +
-            "<th>TOTAL</th><th>STATUS</th>" +
-          "</tr></thead><tbody>" +
+      document.getElementById("recentOrders").innerHTML =
+        orders.length
+          ? "<table><thead><tr>" +
+              "<th>ORDER</th><th>CUSTOMER</th><th>DESIGN</th>" +
+              "<th>TOTAL</th><th>STATUS</th>" +
+            "</tr></thead><tbody>" +
 
-          orders.slice(0, 6).map(o =>
-            "<tr><td><b>#FL" + o.order_id + "</b></td>" +
-            "<td>" + esc(o.customer_name) + "</td>" +
-            "<td>" + esc(o.design_name) + " / " + o.total_slots + "</td>" +
-            "<td><b>" + rupee(o.total_amount) + "</b></td>" +
-            "<td>" + pill(o.status) + "</td></tr>"
-          ).join("") +
+            orders.slice(0, 6).map(o =>
+              "<tr><td><b>#FL" + o.order_id + "</b></td>" +
+              "<td>" + esc(o.customer_name) + "</td>" +
+              "<td>" + esc(o.design_name) + " / " + o.total_slots + "</td>" +
+              "<td><b>" + rupee(o.total_amount) + "</b></td>" +
+              "<td>" + pill(o.status) + "</td></tr>"
+            ).join("") +
 
-          "</tbody></table>"
-        : '<p class="empty">No orders yet</p>';
+            "</tbody></table>"
+          : '<p class="empty">No orders yet</p>';
 
     } catch (err) {
       fail(err);
@@ -116,36 +126,37 @@ if (requireLogin("ADMIN")) {
     try {
       const list = await api("/orders");
 
-      document.getElementById("orderTable").innerHTML = list.length
-        ? "<table><thead><tr>" +
-            "<th>ORDER</th><th>DATE</th><th>CUSTOMER</th>" +
-            "<th>DESIGN</th><th>TOTAL</th><th>PAYMENT</th>" +
-            "<th>STATUS</th><th>UPDATE</th>" +
-          "</tr></thead><tbody>" +
+      document.getElementById("orderTable").innerHTML =
+        list.length
+          ? "<table><thead><tr>" +
+              "<th>ORDER</th><th>DATE</th><th>CUSTOMER</th>" +
+              "<th>DESIGN</th><th>TOTAL</th><th>PAYMENT</th>" +
+              "<th>STATUS</th><th>UPDATE</th>" +
+            "</tr></thead><tbody>" +
 
-          list.map(o =>
-            "<tr><td><b>#FL" + o.order_id + "</b></td>" +
-            "<td>" + fmtDate(o.order_date || o.created_at) + "</td>" +
-            "<td>" + esc(o.customer_name) + "</td>" +
-            "<td>" + esc(o.design_name) + "</td>" +
-            "<td>" + rupee(o.total_amount) + "</td>" +
-            "<td>" + esc(o.payment_method) + " (" +
-              esc(o.payment_status) + ")</td>" +
-            "<td>" + pill(o.status) + "</td>" +
-            '<td><select data-order="' + o.order_id +
-              '" class="status-select" style="width:auto">' +
+            list.map(o =>
+              "<tr><td><b>#FL" + o.order_id + "</b></td>" +
+              "<td>" + fmtDate(o.order_date || o.created_at) + "</td>" +
+              "<td>" + esc(o.customer_name) + "</td>" +
+              "<td>" + esc(o.design_name) + "</td>" +
+              "<td>" + rupee(o.total_amount) + "</td>" +
+              "<td>" + esc(o.payment_method) + " (" +
+                esc(o.payment_status) + ")</td>" +
+              "<td>" + pill(o.status) + "</td>" +
+              '<td><select data-order="' + o.order_id +
+                '" class="status-select" style="width:auto">' +
 
-              Object.keys(STATUS_TEXT).map(s =>
-                '<option value="' + s + '"' +
-                (s === o.status ? " selected" : "") + ">" +
-                STATUS_TEXT[s] + "</option>"
-              ).join("") +
+                Object.keys(STATUS_TEXT).map(s =>
+                  '<option value="' + s + '"' +
+                  (s === o.status ? " selected" : "") + ">" +
+                  STATUS_TEXT[s] + "</option>"
+                ).join("") +
 
-            "</select></td></tr>"
-          ).join("") +
+              "</select></td></tr>"
+            ).join("") +
 
-          "</tbody></table>"
-        : '<p class="empty">No orders yet</p>';
+            "</tbody></table>"
+          : '<p class="empty">No orders yet</p>';
 
     } catch (err) {
       fail(err);
@@ -220,9 +231,10 @@ if (requireLogin("ADMIN")) {
     }
   }
 
-  // Send all existing flower details while updating one field
   async function updateFlower(id, changes) {
-    const flower = flowerCache.find(f => Number(f.flower_id) === Number(id));
+    const flower = flowerCache.find(f =>
+      Number(f.flower_id) === Number(id)
+    );
 
     if (!flower) {
       throw new Error("Flower details not found. Please refresh the list.");
@@ -360,9 +372,10 @@ if (requireLogin("ADMIN")) {
     }
   }
 
-  // Send all existing design details while updating one field
   async function updateDesign(id, changes) {
-    const design = designCache.find(d => Number(d.design_id) === Number(id));
+    const design = designCache.find(d =>
+      Number(d.design_id) === Number(id)
+    );
 
     if (!design) {
       throw new Error("Design details not found. Please refresh the list.");
@@ -459,22 +472,23 @@ if (requireLogin("ADMIN")) {
     try {
       const list = await api("/customers");
 
-      document.getElementById("customerTable").innerHTML = list.length
-        ? "<table><thead><tr>" +
-            "<th>NAME</th><th>EMAIL</th><th>PHONE</th>" +
-            "<th>JOINED</th><th>ORDERS</th>" +
-          "</tr></thead><tbody>" +
+      document.getElementById("customerTable").innerHTML =
+        list.length
+          ? "<table><thead><tr>" +
+              "<th>NAME</th><th>EMAIL</th><th>PHONE</th>" +
+              "<th>JOINED</th><th>ORDERS</th>" +
+            "</tr></thead><tbody>" +
 
-          list.map(c =>
-            "<tr><td><b>" + esc(c.name) + "</b></td>" +
-            "<td>" + esc(c.email) + "</td>" +
-            "<td>" + esc(c.phone) + "</td>" +
-            "<td>" + fmtDate(c.created_at) + "</td>" +
-            "<td>" + c.orders + "</td></tr>"
-          ).join("") +
+            list.map(c =>
+              "<tr><td><b>" + esc(c.name) + "</b></td>" +
+              "<td>" + esc(c.email) + "</td>" +
+              "<td>" + esc(c.phone) + "</td>" +
+              "<td>" + fmtDate(c.created_at) + "</td>" +
+              "<td>" + (c.orders ?? 0) + "</td></tr>"
+            ).join("") +
 
-          "</tbody></table>"
-        : '<p class="empty">No customers yet</p>';
+            "</tbody></table>"
+          : '<p class="empty">No customers yet</p>';
 
     } catch (err) {
       fail(err);
@@ -485,6 +499,7 @@ if (requireLogin("ADMIN")) {
   async function loadReports() {
     try {
       const r = await api("/reports/sales");
+      const s = r.summary || {};
 
       const small = (title, head, rows) =>
         '<div class="card"><h3 style="margin-bottom:8px">' +
@@ -504,10 +519,16 @@ if (requireLogin("ADMIN")) {
 
         "</div>";
 
+      const dailySales = r.dailySales || [];
+      const statusCounts = r.statusCounts || [];
+      const popularDesigns = r.popularDesigns || [];
+      const popularFlowers = r.popularFlowers || [];
+      const paymentMethods = r.paymentMethods || [];
+
       document.getElementById("reportBox").innerHTML =
         '<div class="stat-grid">' +
           '<div class="card stat"><small>Average order value</small><b>' +
-            rupee(Math.round(r.averageOrderValue)) +
+            rupee(Math.round(Number(s.average_order_value ?? r.averageOrderValue ?? 0))) +
           "</b></div>" +
         "</div>" +
 
@@ -516,46 +537,46 @@ if (requireLogin("ADMIN")) {
           small(
             "Sales - last 7 days",
             ["DATE", "ORDERS", "REVENUE"],
-            r.dailySales.map(d => [
+            dailySales.map(d => [
               esc(d.day),
-              d.orders,
-              rupee(d.revenue)
+              d.orders ?? d.count ?? 0,
+              rupee(d.revenue ?? 0)
             ])
           ) +
 
           small(
             "Order status",
             ["STATUS", "ORDERS"],
-            r.statusCounts.map(s => [
-              pill(s.status),
-              s.c
+            statusCounts.map(item => [
+              pill(item.status),
+              item.count ?? item.c ?? 0
             ])
           ) +
 
           small(
             "Popular designs",
             ["DESIGN", "ORDERS"],
-            r.popularDesigns.map(d => [
+            popularDesigns.map(d => [
               esc(d.name),
-              d.orders
+              d.orders ?? d.count ?? 0
             ])
           ) +
 
           small(
             "Popular flowers",
             ["FLOWER", "STEMS SOLD"],
-            r.popularFlowers.map(f => [
+            popularFlowers.map(f => [
               esc(f.name),
-              f.stems
+              f.quantity ?? f.stems ?? 0
             ])
           ) +
 
           small(
             "Payment methods",
             ["METHOD", "ORDERS"],
-            r.paymentMethods.map(p => [
+            paymentMethods.map(p => [
               esc(p.method),
-              p.c
+              p.count ?? p.c ?? 0
             ])
           ) +
 
